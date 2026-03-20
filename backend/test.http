@@ -1,0 +1,43 @@
+### obtener todas las tareas
+GET http://127.0.0.1:8000/api/tareas/
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjczMmNhOTY3MTNiMWRkMTcyMzg1MDg0Y2U5ZjQzODFhZDAwY2VjZTQiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vcmVzdC1hcGktYzEyODAiLCJhdWQiOiJyZXN0LWFwaS1jMTI4MCIsImF1dGhfdGltZSI6MTc3MzgwOTg4MSwidXNlcl9pZCI6Ik9lWkd4OGMwRlNaQVprcGFkUjFpTWR1NnV6ODMiLCJzdWIiOiJPZVpHeDhjMEZTWkFaa3BhZFIxaU1kdTZ1ejgzIiwiaWF0IjoxNzczODA5ODgxLCJleHAiOjE3NzM4MTM0ODEsImVtYWlsIjoibWFyaWFAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7ImVtYWlsIjpbIm1hcmlhQGdtYWlsLmNvbSJdfSwic2lnbl9pbl9wcm92aWRlciI6InBhc3N3b3JkIn19.vHiPcdt4SRLJS_MXiUieb_SaX1dFEqoSQPacjwcU7fOdLZ3F7zDx3kZGFu_0Aj-n7J1x43zQAc-Jyfp6VQ0PtsM2btfeF9j-HeepqUhtIo_YNh1TEZknXL-vVtdTYn8XocrEtuiYZ45T1pIXtUwOiDAC7XSKmD9D3zLuJz47YgRkQy12mJR-aKh9nsxLLXW91-2myOlNgW-dOrW8Cryl1stPFNhFpS-J1Yz_8DTCVeoazyeaHQ4A6O8H7S5bVT1wAUyR273ZBEjNwT3FeDfGwMl5xC4MJkHg8Bgmnmj0dbQLYVHl12GyoYP7xaVS026lBeyXeW1qEHJglekbpmc_vg
+###1. registar usuario
+POST http://127.0.0.1:8000/api/auth/registro/
+Content-Type: application/json
+
+{
+    "email": "maria@gmail.com",
+    "password": "12345678"
+}
+
+###2. login usuario
+POST http://127.0.0.1:8000/api/auth/login/
+Content-Type: application/json
+
+{
+    "email": "maria@gmail.com",
+    "password": "12345678"
+}
+
+###3. crear tarea USANDO EL TOKEN (POST)
+POST http://127.0.0.1:8000/api/tareas/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IjczMmNhOTY3MTNiMWRkMTcyMzg1MDg0Y2U5ZjQzODFhZDAwY2VjZTQiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL3NlY3VyZXRva2VuLmdvb2dsZS5jb20vcmVzdC1hcGktYzEyODAiLCJhdWQiOiJyZXN0LWFwaS1jMTI4MCIsImF1dGhfdGltZSI6MTc3MzgwOTg4MSwidXNlcl9pZCI6Ik9lWkd4OGMwRlNaQVprcGFkUjFpTWR1NnV6ODMiLCJzdWIiOiJPZVpHeDhjMEZTWkFaa3BhZFIxaU1kdTZ1ejgzIiwiaWF0IjoxNzczODA5ODgxLCJleHAiOjE3NzM4MTM0ODEsImVtYWlsIjoibWFyaWFAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJmaXJlYmFzZSI6eyJpZGVudGl0aWVzIjp7ImVtYWlsIjpbIm1hcmlhQGdtYWlsLmNvbSJdfSwic2lnbl9pbl9wcm92aWRlciI6InBhc3N3b3JkIn19.vHiPcdt4SRLJS_MXiUieb_SaX1dFEqoSQPacjwcU7fOdLZ3F7zDx3kZGFu_0Aj-n7J1x43zQAc-Jyfp6VQ0PtsM2btfeF9j-HeepqUhtIo_YNh1TEZknXL-vVtdTYn8XocrEtuiYZ45T1pIXtUwOiDAC7XSKmD9D3zLuJz47YgRkQy12mJR-aKh9nsxLLXW91-2myOlNgW-dOrW8Cryl1stPFNhFpS-J1Yz_8DTCVeoazyeaHQ4A6O8H7S5bVT1wAUyR273ZBEjNwT3FeDfGwMl5xC4MJkHg8Bgmnmj0dbQLYVHl12GyoYP7xaVS026lBeyXeW1qEHJglekbpmc_vg
+
+{
+    "titulo": "Tarea de api segura",
+    "descripcion": "Mi primera usando JWT de fire base"
+}
+#### subir la imagen de perfil a cloudinary
+### Subir la imagen de perfil a cloudinary
+
+POST http://127.0.0.1:8000/api/perfil/imagen/
+Authorization: Bearer
+Content-Type: multipart/form-data; boundary=MiBoundary
+
+--MiBoundary
+Content-Disposition: form-data; name="imagen"; filename="avatar.jpg"
+Content-Type: image/jpeg
+
+< C:\Users\mundo\OneDrive\Escritorio\REST-API\avatar.jpeg
+--MiBoundary--
